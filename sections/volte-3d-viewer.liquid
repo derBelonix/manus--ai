@@ -1,0 +1,227 @@
+{% comment %}
+  VOLTÉ interactive product viewer
+  Install as: sections/volte-3d-viewer.liquid
+  Product-specific 3D reconstruction based on the supplied front/back/side reference photos.
+  The proportions are an informed visual reconstruction, not a dimensionally scanned CAD model.
+{% endcomment %}
+<section id="volte-viewer-{{ section.id }}" class="volte-viewer" data-section-id="{{ section.id }}">
+  <div class="volte-viewer__shell">
+    <div class="volte-viewer__intro">
+      <span class="volte-viewer__eyebrow">VOLTÉ / PRODUCT DETAIL</span>
+      <h2>{{ section.settings.heading | escape }}</h2>
+      <p>{{ section.settings.subheading | escape }}</p>
+    </div>
+
+    <div class="volte-viewer__stage">
+      <div class="volte-viewer__canvas" data-volte-canvas aria-label="Interaktives 3D-Modell der VOLTÉ Powerbank"></div>
+      <div class="volte-viewer__hint"><span></span> Ziehen zum Drehen · Scrollen zum Zoomen</div>
+      <div class="volte-viewer__view-toggle" role="group" aria-label="Ansicht wählen">
+        <button type="button" data-view="front" class="is-active">Vorderseite</button>
+        <button type="button" data-view="back">Rückseite</button>
+        <button type="button" data-view="side">Seitenansicht</button>
+      </div>
+      <div class="volte-viewer__loader" data-loader><i></i><span>3D-Modell wird geladen</span></div>
+    </div>
+
+    <aside class="volte-viewer__details">
+      <div class="volte-viewer__label">FARBE WÄHLEN</div>
+      <div class="volte-viewer__colors" role="group" aria-label="Farbe">
+        <button type="button" data-color="black" class="is-active"><i class="swatch swatch--black"></i><span>Black</span></button>
+        <button type="button" data-color="gun"><i class="swatch swatch--gun"></i><span>Gun Gray</span></button>
+        <button type="button" data-color="purple"><i class="swatch swatch--purple"></i><span>Purple</span></button>
+      </div>
+      <div class="volte-viewer__specs">
+        <div><strong>15 W</strong><span>Wireless / MagSafe</span></div>
+        <div><strong>22,5 W</strong><span>Fast Charging per Kabel</span></div>
+      </div>
+      <p class="volte-viewer__note">Das Modell lässt sich frei drehen. Die Darstellung orientiert sich an den Produktfotos.</p>
+    </aside>
+  </div>
+</section>
+
+<style>
+#volte-viewer-{{ section.id }}{--v-bg:#101113;--v-panel:#17191c;--v-line:rgba(255,255,255,.09);--v-text:#f5f5f2;--v-muted:#92969d;color:var(--v-text);background:var(--v-bg);padding:clamp(34px,5vw,76px) 20px;font-family:inherit}
+#volte-viewer-{{ section.id }} *{box-sizing:border-box}
+#volte-viewer-{{ section.id }} .volte-viewer__shell{max-width:1240px;margin:auto;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(260px,.65fr);gap:clamp(22px,4vw,56px);align-items:center}
+#volte-viewer-{{ section.id }} .volte-viewer__intro{grid-column:1/-1;margin-bottom:-10px}
+#volte-viewer-{{ section.id }} .volte-viewer__eyebrow{font-size:10px;letter-spacing:.24em;color:#a8abb0;font-weight:700}
+#volte-viewer-{{ section.id }} h2{font-size:clamp(27px,4vw,42px);line-height:1.08;letter-spacing:-.045em;margin:12px 0 8px;font-weight:650}
+#volte-viewer-{{ section.id }} .volte-viewer__intro p{margin:0;color:var(--v-muted);font-size:14px}
+#volte-viewer-{{ section.id }} .volte-viewer__stage{position:relative;min-height:510px;border:1px solid var(--v-line);border-radius:24px;overflow:hidden;background:radial-gradient(ellipse at 50% 43%,#282b30 0%,#191b1f 43%,#111214 78%);box-shadow:inset 0 1px 0 rgba(255,255,255,.04)}
+#volte-viewer-{{ section.id }} .volte-viewer__canvas{position:absolute;inset:0;touch-action:pan-y}
+#volte-viewer-{{ section.id }} canvas{display:block;width:100%;height:100%;outline:none}
+#volte-viewer-{{ section.id }} .volte-viewer__hint{position:absolute;left:20px;bottom:20px;display:flex;align-items:center;gap:9px;color:#aeb1b6;font-size:11px;pointer-events:none}
+#volte-viewer-{{ section.id }} .volte-viewer__hint span{width:6px;height:6px;border-radius:50%;background:#c9cbd0;box-shadow:0 0 12px #fff}
+#volte-viewer-{{ section.id }} .volte-viewer__view-toggle{position:absolute;right:16px;bottom:14px;display:flex;gap:4px;padding:4px;border:1px solid var(--v-line);border-radius:999px;background:rgba(12,13,15,.72);backdrop-filter:blur(12px)}
+#volte-viewer-{{ section.id }} .volte-viewer__view-toggle button{border:0;border-radius:999px;background:transparent;color:#aeb1b6;padding:9px 12px;font:inherit;font-size:11px;cursor:pointer}
+#volte-viewer-{{ section.id }} .volte-viewer__view-toggle button.is-active{background:#f1f1ef;color:#17181a}
+#volte-viewer-{{ section.id }} .volte-viewer__loader{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:12px;background:#141518;color:#b9bbc0;font-size:12px;transition:opacity .35s}
+#volte-viewer-{{ section.id }} .volte-viewer__loader[hidden]{opacity:0;pointer-events:none}
+#volte-viewer-{{ section.id }} .volte-viewer__loader i{width:15px;height:15px;border:1px solid #555;border-top-color:#fff;border-radius:50%;animation:volte-spin .8s linear infinite}
+@keyframes volte-spin{to{transform:rotate(360deg)}}
+#volte-viewer-{{ section.id }} .volte-viewer__details{padding:10px 0}
+#volte-viewer-{{ section.id }} .volte-viewer__label{font-size:10px;letter-spacing:.2em;color:var(--v-muted);font-weight:700;margin-bottom:16px}
+#volte-viewer-{{ section.id }} .volte-viewer__colors{display:grid;gap:9px}
+#volte-viewer-{{ section.id }} .volte-viewer__colors button{display:flex;align-items:center;gap:13px;width:100%;padding:13px 15px;border:1px solid var(--v-line);border-radius:13px;background:var(--v-panel);color:var(--v-text);text-align:left;font:inherit;font-size:13px;cursor:pointer;transition:border-color .2s,background .2s,transform .2s}
+#volte-viewer-{{ section.id }} .volte-viewer__colors button:hover{transform:translateY(-1px);border-color:#777}
+#volte-viewer-{{ section.id }} .volte-viewer__colors button.is-active{border-color:#e8e8e5;background:#202226;box-shadow:0 0 0 1px rgba(255,255,255,.12) inset}
+#volte-viewer-{{ section.id }} .swatch{width:22px;height:22px;border-radius:50%;display:block;border:1px solid rgba(255,255,255,.25);box-shadow:inset 0 1px 3px rgba(255,255,255,.18),0 2px 6px rgba(0,0,0,.25)}
+#volte-viewer-{{ section.id }} .swatch--black{background:linear-gradient(135deg,#414247,#08090b 70%)}
+#volte-viewer-{{ section.id }} .swatch--gun{background:linear-gradient(135deg,#858990,#303238 70%)}
+#volte-viewer-{{ section.id }} .swatch--purple{background:linear-gradient(135deg,#d4b8db,#80658f 75%)}
+#volte-viewer-{{ section.id }} .volte-viewer__specs{margin-top:28px;border-top:1px solid var(--v-line);border-bottom:1px solid var(--v-line)}
+#volte-viewer-{{ section.id }} .volte-viewer__specs div{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:17px 0;border-bottom:1px solid var(--v-line)}
+#volte-viewer-{{ section.id }} .volte-viewer__specs div:last-child{border:0}
+#volte-viewer-{{ section.id }} .volte-viewer__specs strong{font-size:20px;letter-spacing:-.04em}
+#volte-viewer-{{ section.id }} .volte-viewer__specs span{font-size:11px;color:var(--v-muted);text-align:right}
+#volte-viewer-{{ section.id }} .volte-viewer__note{font-size:11px;line-height:1.6;color:var(--v-muted);margin-top:18px}
+@media(max-width:760px){#volte-viewer-{{ section.id }} .volte-viewer__shell{grid-template-columns:1fr;gap:18px}#volte-viewer-{{ section.id }} .volte-viewer__intro{grid-column:auto}#volte-viewer-{{ section.id }} .volte-viewer__stage{min-height:410px;border-radius:18px}#volte-viewer-{{ section.id }} .volte-viewer__details{padding:4px 0}#volte-viewer-{{ section.id }} .volte-viewer__colors{grid-template-columns:repeat(3,1fr)}#volte-viewer-{{ section.id }} .volte-viewer__colors button{justify-content:center;flex-direction:column;gap:7px;padding:12px 5px;font-size:11px}#volte-viewer-{{ section.id }} .volte-viewer__view-toggle{right:10px;bottom:10px}#volte-viewer-{{ section.id }} .volte-viewer__view-toggle button{padding:8px 9px;font-size:10px}#volte-viewer-{{ section.id }} .volte-viewer__hint{left:12px;bottom:17px;font-size:9px}}
+@media(prefers-reduced-motion:reduce){#volte-viewer-{{ section.id }} *{animation:none!important;transition:none!important}}
+</style>
+
+<script type="module">
+(() => {
+  const root = document.getElementById('volte-viewer-{{ section.id }}');
+  if (!root || root.dataset.initialized) return;
+  root.dataset.initialized = 'true';
+
+  const boot = async () => {
+    const THREE = await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js');
+    const { RoundedBoxGeometry } = await import('https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/geometries/RoundedBoxGeometry.js');
+    const host = root.querySelector('[data-volte-canvas]');
+    const loader = root.querySelector('[data-loader]');
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(33, 1, .1, 100);
+    camera.position.set(0, 1.15, 7.7);
+    const renderer = new THREE.WebGLRenderer({antialias:true, alpha:true, powerPreference:'high-performance'});
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.18;
+    host.appendChild(renderer.domElement);
+
+    scene.add(new THREE.HemisphereLight(0xffffff, 0x34343a, 2.0));
+    const key = new THREE.DirectionalLight(0xffffff, 3.2); key.position.set(-4,6,7); scene.add(key);
+    const rim = new THREE.DirectionalLight(0xb9c9ff, 2.2); rim.position.set(4,2,-5); scene.add(rim);
+    const fill = new THREE.PointLight(0xffffff, 24, 18); fill.position.set(1,-2,4); scene.add(fill);
+
+    const product = new THREE.Group(); scene.add(product);
+    const body = new THREE.Group(); product.add(body);
+    const materials = {
+      black: {face:0x17191d, edge:0x777b83, ring:0xc2c5ca, accent:0x777d86},
+      gun: {face:0x555960, edge:0xb1b5bc, ring:0xd3d5d9, accent:0x9ca1aa},
+      purple: {face:0x9d829f, edge:0xd5c4d8, ring:0xe9dfe9, accent:0xc5adc9}
+    };
+    let currentColor = 'black';
+    const makeMat = (color, metalness=.35, roughness=.32) => new THREE.MeshStandardMaterial({color,metalness,roughness});
+    const edgeMat = makeMat(0x858991,.82,.22);
+    const faceMat = makeMat(materials.black.face,.48,.29);
+    const backMat = makeMat(materials.black.face,.42,.34);
+    const darkMat = makeMat(0x090a0c,.15,.4);
+    const ringMat = makeMat(materials.black.ring,.82,.2);
+    const logoMat = makeMat(0xdfe2e6,.7,.22);
+
+    // Rounded, slim rectangular aluminium body. Geometry is proportioned from the supplied views.
+    const shell = new THREE.Mesh(new RoundedBoxGeometry(3.05,4.35,.34,8,.22), edgeMat);
+    shell.position.z = 0; body.add(shell);
+    const front = new THREE.Mesh(new RoundedBoxGeometry(2.99,4.29,.075,8,.19), faceMat);
+    front.position.z = .205; body.add(front);
+    const back = new THREE.Mesh(new RoundedBoxGeometry(2.99,4.29,.075,8,.19), backMat);
+    back.position.z = -.205; body.add(back);
+
+    // MagSafe circular assembly on the front, with a separate inner circle.
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(.91,.047,16,120),ringMat);
+    ring.position.set(0,.35,.258); body.add(ring);
+    const innerRing = new THREE.Mesh(new THREE.TorusGeometry(.765,.012,10,100),makeMat(0x777c84,.75,.3));
+    innerRing.position.set(0,.35,.259); body.add(innerRing);
+
+    // Central lightning emblem.
+    const boltShape = new THREE.Shape();
+    boltShape.moveTo(.10,.28); boltShape.lineTo(-.12,.02); boltShape.lineTo(.015,.02);
+    boltShape.lineTo(-.08,-.24); boltShape.lineTo(.16,.055); boltShape.lineTo(.035,.055); boltShape.closePath();
+    const boltGeo = new THREE.ShapeGeometry(boltShape);
+    const bolt = new THREE.Mesh(boltGeo,logoMat); bolt.position.set(0,.35,.275); body.add(bolt);
+
+    // Long rounded pill element below the magnetic ring, as visible in the original front photos.
+    const pill = new THREE.Mesh(new RoundedBoxGeometry(.34,1.02,.035,6,.16),makeMat(0x111317,.3,.38));
+    pill.position.set(0,-1.13,.258); body.add(pill);
+    const pillInset = new THREE.Mesh(new RoundedBoxGeometry(.21,.82,.012,6,.1),makeMat(0x30343a,.35,.32));
+    pillInset.position.set(0,-1.13,.28); body.add(pillInset);
+
+    // Back-side printed charging mark, matching the supplied back reference.
+    const labelCanvas = document.createElement('canvas'); labelCanvas.width=1024; labelCanvas.height=512;
+    const ctx = labelCanvas.getContext('2d');
+    ctx.clearRect(0,0,1024,512); ctx.fillStyle='rgba(245,245,245,.78)';
+    ctx.textAlign='center'; ctx.font='600 64px Arial, sans-serif'; ctx.fillText('22.5W FAST CHARGING',512,245);
+    const labelTexture = new THREE.CanvasTexture(labelCanvas); labelTexture.colorSpace=THREE.SRGBColorSpace;
+    const label = new THREE.Mesh(new THREE.PlaneGeometry(2.5,1.25),new THREE.MeshBasicMaterial({map:labelTexture,transparent:true,depthWrite:false}));
+    label.position.set(0,.15,-.249); label.rotation.y=Math.PI; body.add(label);
+
+    // USB-C opening on the short edge. No unverified LED count is fabricated.
+    const port = new THREE.Mesh(new THREE.BoxGeometry(.42,.105,.09),darkMat);
+    port.position.set(0,-2.16,.005); body.add(port);
+    const portLip = new THREE.Mesh(new THREE.BoxGeometry(.48,.15,.025),edgeMat);
+    portLip.position.set(0,-2.16,.035); body.add(portLip);
+    const portVoid = new THREE.Mesh(new THREE.BoxGeometry(.35,.07,.012),darkMat);
+    portVoid.position.set(0,-2.16,.052); body.add(portVoid);
+
+    // Subtle side controls and indicator details are kept restrained because their exact count
+    // and spacing are not legible enough in the supplied close-up photos to model as fact.
+    const sideButton = new THREE.Mesh(new THREE.BoxGeometry(.075,.24,.13),makeMat(0x3c4047,.7,.25));
+    sideButton.position.set(1.54,.55,0); body.add(sideButton);
+
+    const floor = new THREE.Mesh(new THREE.CircleGeometry(2.5,64),new THREE.MeshBasicMaterial({color:0x202328,transparent:true,opacity:.35}));
+    floor.rotation.x=-Math.PI/2; floor.position.y=-2.65; floor.position.z=-.1; scene.add(floor);
+
+    function setColor(name){
+      currentColor=name;
+      const c=materials[name];
+      faceMat.color.setHex(c.face); backMat.color.setHex(c.face); edgeMat.color.setHex(c.edge);
+      ringMat.color.setHex(c.ring);
+      root.querySelectorAll('[data-color]').forEach(b=>b.classList.toggle('is-active',b.dataset.color===name));
+    }
+    root.querySelectorAll('[data-color]').forEach(b=>b.addEventListener('click',()=>setColor(b.dataset.color)));
+
+    const presets = {
+      front: {x:0,y:0,z:0},
+      back: {x:0,y:Math.PI,z:0},
+      side: {x:0,y:Math.PI/2,z:0}
+    };
+    let target={...presets.front}, dragging=false, lastX=0,lastY=0, downX=0,downY=0;
+    root.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>{
+      target={...presets[b.dataset.view]};
+      root.querySelectorAll('[data-view]').forEach(x=>x.classList.toggle('is-active',x===b));
+    }));
+    renderer.domElement.addEventListener('pointerdown',e=>{dragging=true;lastX=e.clientX;lastY=e.clientY;downX=e.clientX;downY=e.clientY;renderer.domElement.setPointerCapture(e.pointerId)});
+    renderer.domElement.addEventListener('pointermove',e=>{if(!dragging)return;target.y+=(e.clientX-lastX)*.009;target.x+=(e.clientY-lastY)*.009;target.x=Math.max(-1.25,Math.min(1.25,target.x));lastX=e.clientX;lastY=e.clientY});
+    const stop=()=>dragging=false;
+    renderer.domElement.addEventListener('pointerup',stop);renderer.domElement.addEventListener('pointercancel',stop);
+    renderer.domElement.addEventListener('wheel',e=>{e.preventDefault();camera.position.z=Math.max(5.2,Math.min(10,camera.position.z+e.deltaY*.004))},{passive:false});
+
+    const resize=()=>{const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()};
+    const ro=new ResizeObserver(resize);ro.observe(host);resize();
+    const clock=new THREE.Clock();
+    function animate(){
+      requestAnimationFrame(animate);
+      product.rotation.y+=(target.y-product.rotation.y)*.075;
+      product.rotation.x+=(target.x-product.rotation.x)*.075;
+      product.position.y=Math.sin(clock.elapsedTime*.7)*.035;
+      renderer.render(scene,camera);
+    }
+    animate(); loader.hidden=true;
+    window.addEventListener('pagehide',()=>{ro.disconnect();renderer.dispose()},{once:true});
+  };
+  boot().catch(err=>{console.error('VOLTÉ 3D viewer:',err);const loader=root.querySelector('[data-loader]');if(loader)loader.innerHTML='<span>3D-Ansicht konnte nicht geladen werden. Bitte Seite neu laden.</span>';});
+})();
+</script>
+
+{% schema %}
+{
+  "name": "VOLTÉ 3D Produktansicht",
+  "settings": [
+    {"type":"text","id":"heading","label":"Überschrift","default":"Entdecke jedes Detail."},
+    {"type":"text","id":"subheading","label":"Unterzeile","default":"Drehe die Powerbank und entdecke Vorderseite, Rückseite und Seitenprofil."}
+  ],
+  "presets": [{"name":"VOLTÉ 3D Produktansicht"}]
+}
+{% endschema %}
