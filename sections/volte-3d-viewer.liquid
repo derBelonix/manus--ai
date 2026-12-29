@@ -1,227 +1,51 @@
-{% comment %}
-  VOLTÉ interactive product viewer
-  Install as: sections/volte-3d-viewer.liquid
-  Product-specific 3D reconstruction based on the supplied front/back/side reference photos.
-  The proportions are an informed visual reconstruction, not a dimensionally scanned CAD model.
-{% endcomment %}
-<section id="volte-viewer-{{ section.id }}" class="volte-viewer" data-section-id="{{ section.id }}">
-  <div class="volte-viewer__shell">
-    <div class="volte-viewer__intro">
-      <span class="volte-viewer__eyebrow">VOLTÉ / PRODUCT DETAIL</span>
-      <h2>{{ section.settings.heading | escape }}</h2>
-      <p>{{ section.settings.subheading | escape }}</p>
-    </div>
-
-    <div class="volte-viewer__stage">
-      <div class="volte-viewer__canvas" data-volte-canvas aria-label="Interaktives 3D-Modell der VOLTÉ Powerbank"></div>
-      <div class="volte-viewer__hint"><span></span> Ziehen zum Drehen · Scrollen zum Zoomen</div>
-      <div class="volte-viewer__view-toggle" role="group" aria-label="Ansicht wählen">
-        <button type="button" data-view="front" class="is-active">Vorderseite</button>
-        <button type="button" data-view="back">Rückseite</button>
-        <button type="button" data-view="side">Seitenansicht</button>
-      </div>
-      <div class="volte-viewer__loader" data-loader><i></i><span>3D-Modell wird geladen</span></div>
-    </div>
-
-    <aside class="volte-viewer__details">
-      <div class="volte-viewer__label">FARBE WÄHLEN</div>
-      <div class="volte-viewer__colors" role="group" aria-label="Farbe">
-        <button type="button" data-color="black" class="is-active"><i class="swatch swatch--black"></i><span>Black</span></button>
-        <button type="button" data-color="gun"><i class="swatch swatch--gun"></i><span>Gun Gray</span></button>
-        <button type="button" data-color="purple"><i class="swatch swatch--purple"></i><span>Purple</span></button>
-      </div>
-      <div class="volte-viewer__specs">
-        <div><strong>15 W</strong><span>Wireless / MagSafe</span></div>
-        <div><strong>22,5 W</strong><span>Fast Charging per Kabel</span></div>
-      </div>
-      <p class="volte-viewer__note">Das Modell lässt sich frei drehen. Die Darstellung orientiert sich an den Produktfotos.</p>
-    </aside>
-  </div>
-</section>
-
+{% comment %}VOLTÉ Precision 3D rebuild from supplied product reference photos. Approximate reconstruction, not CAD.{% endcomment %}
+<section id="vp-{{ section.id }}" class="vp">
+<header><small>VOLTÉ / PRODUCT ENGINEERING</small><h2>{{ section.settings.heading | escape }}</h2><p>{{ section.settings.subheading | escape }}</p></header>
+<div class="vp-layout"><div class="vp-stage"><div class="vp-load" data-load>3D-MODELL WIRD GELADEN</div><div class="vp-canvas" data-canvas></div><div class="vp-controls"><button data-view="front" class="on">FRONT</button><button data-view="back">BACK</button><button data-view="side">SIDE</button><button data-view="iso">360°</button></div><span class="vp-hint">ZIEHEN ZUM DREHEN · SCROLLEN ZUM ZOOMEN</span></div>
+<aside><small>THE OBJECT</small><h3>Ultra-thin.<br><i>Powerful.</i></h3><p class="vp-copy">Magnetischer Ladering, zentrales Lightning-Emblem, längliches Statusfenster, präzise Metallkante und seitliche Anschlüsse.</p>
+<div class="vp-color"><label>FINISH</label><div><button data-color="gun" class="chosen" aria-label="Gun Gray"></button><button data-color="black" aria-label="Black"></button><button data-color="purple" aria-label="Purple"></button></div><b data-color-label>GUN GRAY</b></div>
+<div class="vp-spec"><div><b>15W</b><span>MAGNETIC WIRELESS</span></div><div><b>22.5W</b><span>WIRED FAST CHARGE</span></div><div><b>10.4 mm</b><span>ULTRA-SLIM PROFILE</span></div></div>
+<div class="vp-battery"><label>BATTERY STATUS</label><div class="vp-leds"><i class="lit"></i><i class="lit"></i><i class="lit"></i><i></i></div><small>LED-DARSTELLUNG · VISUELLE REKONSTRUKTION</small></div></aside></div></section>
 <style>
-#volte-viewer-{{ section.id }}{--v-bg:#101113;--v-panel:#17191c;--v-line:rgba(255,255,255,.09);--v-text:#f5f5f2;--v-muted:#92969d;color:var(--v-text);background:var(--v-bg);padding:clamp(34px,5vw,76px) 20px;font-family:inherit}
-#volte-viewer-{{ section.id }} *{box-sizing:border-box}
-#volte-viewer-{{ section.id }} .volte-viewer__shell{max-width:1240px;margin:auto;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(260px,.65fr);gap:clamp(22px,4vw,56px);align-items:center}
-#volte-viewer-{{ section.id }} .volte-viewer__intro{grid-column:1/-1;margin-bottom:-10px}
-#volte-viewer-{{ section.id }} .volte-viewer__eyebrow{font-size:10px;letter-spacing:.24em;color:#a8abb0;font-weight:700}
-#volte-viewer-{{ section.id }} h2{font-size:clamp(27px,4vw,42px);line-height:1.08;letter-spacing:-.045em;margin:12px 0 8px;font-weight:650}
-#volte-viewer-{{ section.id }} .volte-viewer__intro p{margin:0;color:var(--v-muted);font-size:14px}
-#volte-viewer-{{ section.id }} .volte-viewer__stage{position:relative;min-height:510px;border:1px solid var(--v-line);border-radius:24px;overflow:hidden;background:radial-gradient(ellipse at 50% 43%,#282b30 0%,#191b1f 43%,#111214 78%);box-shadow:inset 0 1px 0 rgba(255,255,255,.04)}
-#volte-viewer-{{ section.id }} .volte-viewer__canvas{position:absolute;inset:0;touch-action:pan-y}
-#volte-viewer-{{ section.id }} canvas{display:block;width:100%;height:100%;outline:none}
-#volte-viewer-{{ section.id }} .volte-viewer__hint{position:absolute;left:20px;bottom:20px;display:flex;align-items:center;gap:9px;color:#aeb1b6;font-size:11px;pointer-events:none}
-#volte-viewer-{{ section.id }} .volte-viewer__hint span{width:6px;height:6px;border-radius:50%;background:#c9cbd0;box-shadow:0 0 12px #fff}
-#volte-viewer-{{ section.id }} .volte-viewer__view-toggle{position:absolute;right:16px;bottom:14px;display:flex;gap:4px;padding:4px;border:1px solid var(--v-line);border-radius:999px;background:rgba(12,13,15,.72);backdrop-filter:blur(12px)}
-#volte-viewer-{{ section.id }} .volte-viewer__view-toggle button{border:0;border-radius:999px;background:transparent;color:#aeb1b6;padding:9px 12px;font:inherit;font-size:11px;cursor:pointer}
-#volte-viewer-{{ section.id }} .volte-viewer__view-toggle button.is-active{background:#f1f1ef;color:#17181a}
-#volte-viewer-{{ section.id }} .volte-viewer__loader{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:12px;background:#141518;color:#b9bbc0;font-size:12px;transition:opacity .35s}
-#volte-viewer-{{ section.id }} .volte-viewer__loader[hidden]{opacity:0;pointer-events:none}
-#volte-viewer-{{ section.id }} .volte-viewer__loader i{width:15px;height:15px;border:1px solid #555;border-top-color:#fff;border-radius:50%;animation:volte-spin .8s linear infinite}
-@keyframes volte-spin{to{transform:rotate(360deg)}}
-#volte-viewer-{{ section.id }} .volte-viewer__details{padding:10px 0}
-#volte-viewer-{{ section.id }} .volte-viewer__label{font-size:10px;letter-spacing:.2em;color:var(--v-muted);font-weight:700;margin-bottom:16px}
-#volte-viewer-{{ section.id }} .volte-viewer__colors{display:grid;gap:9px}
-#volte-viewer-{{ section.id }} .volte-viewer__colors button{display:flex;align-items:center;gap:13px;width:100%;padding:13px 15px;border:1px solid var(--v-line);border-radius:13px;background:var(--v-panel);color:var(--v-text);text-align:left;font:inherit;font-size:13px;cursor:pointer;transition:border-color .2s,background .2s,transform .2s}
-#volte-viewer-{{ section.id }} .volte-viewer__colors button:hover{transform:translateY(-1px);border-color:#777}
-#volte-viewer-{{ section.id }} .volte-viewer__colors button.is-active{border-color:#e8e8e5;background:#202226;box-shadow:0 0 0 1px rgba(255,255,255,.12) inset}
-#volte-viewer-{{ section.id }} .swatch{width:22px;height:22px;border-radius:50%;display:block;border:1px solid rgba(255,255,255,.25);box-shadow:inset 0 1px 3px rgba(255,255,255,.18),0 2px 6px rgba(0,0,0,.25)}
-#volte-viewer-{{ section.id }} .swatch--black{background:linear-gradient(135deg,#414247,#08090b 70%)}
-#volte-viewer-{{ section.id }} .swatch--gun{background:linear-gradient(135deg,#858990,#303238 70%)}
-#volte-viewer-{{ section.id }} .swatch--purple{background:linear-gradient(135deg,#d4b8db,#80658f 75%)}
-#volte-viewer-{{ section.id }} .volte-viewer__specs{margin-top:28px;border-top:1px solid var(--v-line);border-bottom:1px solid var(--v-line)}
-#volte-viewer-{{ section.id }} .volte-viewer__specs div{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:17px 0;border-bottom:1px solid var(--v-line)}
-#volte-viewer-{{ section.id }} .volte-viewer__specs div:last-child{border:0}
-#volte-viewer-{{ section.id }} .volte-viewer__specs strong{font-size:20px;letter-spacing:-.04em}
-#volte-viewer-{{ section.id }} .volte-viewer__specs span{font-size:11px;color:var(--v-muted);text-align:right}
-#volte-viewer-{{ section.id }} .volte-viewer__note{font-size:11px;line-height:1.6;color:var(--v-muted);margin-top:18px}
-@media(max-width:760px){#volte-viewer-{{ section.id }} .volte-viewer__shell{grid-template-columns:1fr;gap:18px}#volte-viewer-{{ section.id }} .volte-viewer__intro{grid-column:auto}#volte-viewer-{{ section.id }} .volte-viewer__stage{min-height:410px;border-radius:18px}#volte-viewer-{{ section.id }} .volte-viewer__details{padding:4px 0}#volte-viewer-{{ section.id }} .volte-viewer__colors{grid-template-columns:repeat(3,1fr)}#volte-viewer-{{ section.id }} .volte-viewer__colors button{justify-content:center;flex-direction:column;gap:7px;padding:12px 5px;font-size:11px}#volte-viewer-{{ section.id }} .volte-viewer__view-toggle{right:10px;bottom:10px}#volte-viewer-{{ section.id }} .volte-viewer__view-toggle button{padding:8px 9px;font-size:10px}#volte-viewer-{{ section.id }} .volte-viewer__hint{left:12px;bottom:17px;font-size:9px}}
-@media(prefers-reduced-motion:reduce){#volte-viewer-{{ section.id }} *{animation:none!important;transition:none!important}}
+#vp-{{ section.id }}{color:#f4f3f1;background:radial-gradient(ellipse at 32% 45%,#292a30,#101115 68%,#090a0d);border:1px solid #ffffff16;border-radius:26px;padding:clamp(22px,4vw,52px);overflow:hidden}
+#vp-{{ section.id }} *{box-sizing:border-box}#vp-{{ section.id }} header{margin-bottom:26px}#vp-{{ section.id }} header small,#vp-{{ section.id }} aside>small{font-size:9px;letter-spacing:.22em;color:#a6a6ad;font-weight:700}#vp-{{ section.id }} h2{font-size:clamp(28px,4vw,46px);letter-spacing:-.05em;margin:10px 0 6px;line-height:1.05}#vp-{{ section.id }} header p{color:#aaa;font-size:13px;margin:0}
+#vp-{{ section.id }} .vp-layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(230px,.7fr);gap:clamp(22px,4vw,52px);align-items:center}
+#vp-{{ section.id }} .vp-stage{height:540px;position:relative;border:1px solid #ffffff12;border-radius:20px;background:radial-gradient(ellipse at 50% 45%,#ffffff0d,transparent 65%),linear-gradient(145deg,#ffffff0a,#ffffff02);overflow:hidden}
+#vp-{{ section.id }} .vp-canvas{position:absolute;inset:0;touch-action:none}#vp-{{ section.id }} canvas{width:100%;height:100%;display:block}#vp-{{ section.id }} .vp-load{position:absolute;z-index:2;top:50%;left:50%;transform:translate(-50%,-50%);font-size:9px;letter-spacing:.2em;color:#bbb}
+#vp-{{ section.id }} .vp-controls{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);display:flex;gap:3px;padding:4px;background:#090a0dcc;border:1px solid #ffffff1c;border-radius:30px;backdrop-filter:blur(14px);white-space:nowrap}
+#vp-{{ section.id }} .vp-controls button{border:0;background:transparent;color:#aaa;padding:9px 13px;border-radius:22px;font-size:9px;font-weight:700;letter-spacing:.12em;cursor:pointer}#vp-{{ section.id }} .vp-controls button.on{background:#eee;color:#17181b}
+#vp-{{ section.id }} .vp-hint{position:absolute;bottom:67px;left:0;right:0;text-align:center;color:#85858b;font-size:8px;letter-spacing:.16em;pointer-events:none}
+#vp-{{ section.id }} h3{font-size:clamp(36px,4vw,54px);line-height:.96;letter-spacing:-.06em;margin:15px 0}#vp-{{ section.id }} h3 i{font-style:normal;color:#aeb2c0}#vp-{{ section.id }} .vp-copy{color:#aaa;font-size:12px;line-height:1.8;margin:0 0 25px}
+#vp-{{ section.id }} .vp-color{padding:16px 0;border-top:1px solid #ffffff1c;border-bottom:1px solid #ffffff1c;display:grid;grid-template-columns:1fr auto;gap:12px}#vp-{{ section.id }} .vp-color label,#vp-{{ section.id }} .vp-battery label{font-size:9px;letter-spacing:.16em;color:#aaa}#vp-{{ section.id }} .vp-color>div{display:flex;gap:11px}#vp-{{ section.id }} .vp-color button{width:17px;height:17px;border-radius:50%;border:1px solid #ffffff66;cursor:pointer;background:#777b86}#vp-{{ section.id }} .vp-color button[data-color=black]{background:#202126}#vp-{{ section.id }} .vp-color button[data-color=purple]{background:#9584a8}#vp-{{ section.id }} .vp-color button.chosen{outline:1px solid white;outline-offset:3px}#vp-{{ section.id }} .vp-color b{grid-column:1/-1;font-size:9px;letter-spacing:.16em}
+#vp-{{ section.id }} .vp-spec{display:grid;grid-template-columns:1fr 1fr;gap:20px 10px;padding:22px 0;border-bottom:1px solid #ffffff1c}#vp-{{ section.id }} .vp-spec div:last-child{grid-column:1/-1}#vp-{{ section.id }} .vp-spec b{font-size:24px;font-weight:500;display:block}#vp-{{ section.id }} .vp-spec span{font-size:8px;letter-spacing:.13em;color:#999;display:block;margin-top:3px}
+#vp-{{ section.id }} .vp-battery{padding-top:17px}#vp-{{ section.id }} .vp-leds{display:flex;gap:7px;margin:12px 0 7px}#vp-{{ section.id }} .vp-leds i{width:7px;height:7px;border-radius:50%;background:#45474d}#vp-{{ section.id }} .vp-leds i.lit{background:#e2f2eb;box-shadow:0 0 9px #dfffee99}#vp-{{ section.id }} .vp-battery small{font-size:8px;letter-spacing:.1em;color:#777}
+@media(max-width:750px){#vp-{{ section.id }} .vp-layout{grid-template-columns:1fr}#vp-{{ section.id }} .vp-stage{height:440px}}
 </style>
-
 <script type="module">
-(() => {
-  const root = document.getElementById('volte-viewer-{{ section.id }}');
-  if (!root || root.dataset.initialized) return;
-  root.dataset.initialized = 'true';
-
-  const boot = async () => {
-    const THREE = await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js');
-    const { RoundedBoxGeometry } = await import('https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/geometries/RoundedBoxGeometry.js');
-    const host = root.querySelector('[data-volte-canvas]');
-    const loader = root.querySelector('[data-loader]');
-    const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(33, 1, .1, 100);
-    camera.position.set(0, 1.15, 7.7);
-    const renderer = new THREE.WebGLRenderer({antialias:true, alpha:true, powerPreference:'high-performance'});
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-    renderer.outputColorSpace = THREE.SRGBColorSpace;
-    renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.18;
-    host.appendChild(renderer.domElement);
-
-    scene.add(new THREE.HemisphereLight(0xffffff, 0x34343a, 2.0));
-    const key = new THREE.DirectionalLight(0xffffff, 3.2); key.position.set(-4,6,7); scene.add(key);
-    const rim = new THREE.DirectionalLight(0xb9c9ff, 2.2); rim.position.set(4,2,-5); scene.add(rim);
-    const fill = new THREE.PointLight(0xffffff, 24, 18); fill.position.set(1,-2,4); scene.add(fill);
-
-    const product = new THREE.Group(); scene.add(product);
-    const body = new THREE.Group(); product.add(body);
-    const materials = {
-      black: {face:0x17191d, edge:0x777b83, ring:0xc2c5ca, accent:0x777d86},
-      gun: {face:0x555960, edge:0xb1b5bc, ring:0xd3d5d9, accent:0x9ca1aa},
-      purple: {face:0x9d829f, edge:0xd5c4d8, ring:0xe9dfe9, accent:0xc5adc9}
-    };
-    let currentColor = 'black';
-    const makeMat = (color, metalness=.35, roughness=.32) => new THREE.MeshStandardMaterial({color,metalness,roughness});
-    const edgeMat = makeMat(0x858991,.82,.22);
-    const faceMat = makeMat(materials.black.face,.48,.29);
-    const backMat = makeMat(materials.black.face,.42,.34);
-    const darkMat = makeMat(0x090a0c,.15,.4);
-    const ringMat = makeMat(materials.black.ring,.82,.2);
-    const logoMat = makeMat(0xdfe2e6,.7,.22);
-
-    // Rounded, slim rectangular aluminium body. Geometry is proportioned from the supplied views.
-    const shell = new THREE.Mesh(new RoundedBoxGeometry(3.05,4.35,.34,8,.22), edgeMat);
-    shell.position.z = 0; body.add(shell);
-    const front = new THREE.Mesh(new RoundedBoxGeometry(2.99,4.29,.075,8,.19), faceMat);
-    front.position.z = .205; body.add(front);
-    const back = new THREE.Mesh(new RoundedBoxGeometry(2.99,4.29,.075,8,.19), backMat);
-    back.position.z = -.205; body.add(back);
-
-    // MagSafe circular assembly on the front, with a separate inner circle.
-    const ring = new THREE.Mesh(new THREE.TorusGeometry(.91,.047,16,120),ringMat);
-    ring.position.set(0,.35,.258); body.add(ring);
-    const innerRing = new THREE.Mesh(new THREE.TorusGeometry(.765,.012,10,100),makeMat(0x777c84,.75,.3));
-    innerRing.position.set(0,.35,.259); body.add(innerRing);
-
-    // Central lightning emblem.
-    const boltShape = new THREE.Shape();
-    boltShape.moveTo(.10,.28); boltShape.lineTo(-.12,.02); boltShape.lineTo(.015,.02);
-    boltShape.lineTo(-.08,-.24); boltShape.lineTo(.16,.055); boltShape.lineTo(.035,.055); boltShape.closePath();
-    const boltGeo = new THREE.ShapeGeometry(boltShape);
-    const bolt = new THREE.Mesh(boltGeo,logoMat); bolt.position.set(0,.35,.275); body.add(bolt);
-
-    // Long rounded pill element below the magnetic ring, as visible in the original front photos.
-    const pill = new THREE.Mesh(new RoundedBoxGeometry(.34,1.02,.035,6,.16),makeMat(0x111317,.3,.38));
-    pill.position.set(0,-1.13,.258); body.add(pill);
-    const pillInset = new THREE.Mesh(new RoundedBoxGeometry(.21,.82,.012,6,.1),makeMat(0x30343a,.35,.32));
-    pillInset.position.set(0,-1.13,.28); body.add(pillInset);
-
-    // Back-side printed charging mark, matching the supplied back reference.
-    const labelCanvas = document.createElement('canvas'); labelCanvas.width=1024; labelCanvas.height=512;
-    const ctx = labelCanvas.getContext('2d');
-    ctx.clearRect(0,0,1024,512); ctx.fillStyle='rgba(245,245,245,.78)';
-    ctx.textAlign='center'; ctx.font='600 64px Arial, sans-serif'; ctx.fillText('22.5W FAST CHARGING',512,245);
-    const labelTexture = new THREE.CanvasTexture(labelCanvas); labelTexture.colorSpace=THREE.SRGBColorSpace;
-    const label = new THREE.Mesh(new THREE.PlaneGeometry(2.5,1.25),new THREE.MeshBasicMaterial({map:labelTexture,transparent:true,depthWrite:false}));
-    label.position.set(0,.15,-.249); label.rotation.y=Math.PI; body.add(label);
-
-    // USB-C opening on the short edge. No unverified LED count is fabricated.
-    const port = new THREE.Mesh(new THREE.BoxGeometry(.42,.105,.09),darkMat);
-    port.position.set(0,-2.16,.005); body.add(port);
-    const portLip = new THREE.Mesh(new THREE.BoxGeometry(.48,.15,.025),edgeMat);
-    portLip.position.set(0,-2.16,.035); body.add(portLip);
-    const portVoid = new THREE.Mesh(new THREE.BoxGeometry(.35,.07,.012),darkMat);
-    portVoid.position.set(0,-2.16,.052); body.add(portVoid);
-
-    // Subtle side controls and indicator details are kept restrained because their exact count
-    // and spacing are not legible enough in the supplied close-up photos to model as fact.
-    const sideButton = new THREE.Mesh(new THREE.BoxGeometry(.075,.24,.13),makeMat(0x3c4047,.7,.25));
-    sideButton.position.set(1.54,.55,0); body.add(sideButton);
-
-    const floor = new THREE.Mesh(new THREE.CircleGeometry(2.5,64),new THREE.MeshBasicMaterial({color:0x202328,transparent:true,opacity:.35}));
-    floor.rotation.x=-Math.PI/2; floor.position.y=-2.65; floor.position.z=-.1; scene.add(floor);
-
-    function setColor(name){
-      currentColor=name;
-      const c=materials[name];
-      faceMat.color.setHex(c.face); backMat.color.setHex(c.face); edgeMat.color.setHex(c.edge);
-      ringMat.color.setHex(c.ring);
-      root.querySelectorAll('[data-color]').forEach(b=>b.classList.toggle('is-active',b.dataset.color===name));
-    }
-    root.querySelectorAll('[data-color]').forEach(b=>b.addEventListener('click',()=>setColor(b.dataset.color)));
-
-    const presets = {
-      front: {x:0,y:0,z:0},
-      back: {x:0,y:Math.PI,z:0},
-      side: {x:0,y:Math.PI/2,z:0}
-    };
-    let target={...presets.front}, dragging=false, lastX=0,lastY=0, downX=0,downY=0;
-    root.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>{
-      target={...presets[b.dataset.view]};
-      root.querySelectorAll('[data-view]').forEach(x=>x.classList.toggle('is-active',x===b));
-    }));
-    renderer.domElement.addEventListener('pointerdown',e=>{dragging=true;lastX=e.clientX;lastY=e.clientY;downX=e.clientX;downY=e.clientY;renderer.domElement.setPointerCapture(e.pointerId)});
-    renderer.domElement.addEventListener('pointermove',e=>{if(!dragging)return;target.y+=(e.clientX-lastX)*.009;target.x+=(e.clientY-lastY)*.009;target.x=Math.max(-1.25,Math.min(1.25,target.x));lastX=e.clientX;lastY=e.clientY});
-    const stop=()=>dragging=false;
-    renderer.domElement.addEventListener('pointerup',stop);renderer.domElement.addEventListener('pointercancel',stop);
-    renderer.domElement.addEventListener('wheel',e=>{e.preventDefault();camera.position.z=Math.max(5.2,Math.min(10,camera.position.z+e.deltaY*.004))},{passive:false});
-
-    const resize=()=>{const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()};
-    const ro=new ResizeObserver(resize);ro.observe(host);resize();
-    const clock=new THREE.Clock();
-    function animate(){
-      requestAnimationFrame(animate);
-      product.rotation.y+=(target.y-product.rotation.y)*.075;
-      product.rotation.x+=(target.x-product.rotation.x)*.075;
-      product.position.y=Math.sin(clock.elapsedTime*.7)*.035;
-      renderer.render(scene,camera);
-    }
-    animate(); loader.hidden=true;
-    window.addEventListener('pagehide',()=>{ro.disconnect();renderer.dispose()},{once:true});
-  };
-  boot().catch(err=>{console.error('VOLTÉ 3D viewer:',err);const loader=root.querySelector('[data-loader]');if(loader)loader.innerHTML='<span>3D-Ansicht konnte nicht geladen werden. Bitte Seite neu laden.</span>';});
-})();
+(async()=>{const root=document.getElementById('vp-{{ section.id }}');if(!root)return;const host=root.querySelector('[data-canvas]'),load=root.querySelector('[data-load]');try{
+const T=await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js');const {RoundedBoxGeometry:R}=await import('https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/geometries/RoundedBoxGeometry.js');
+const scene=new T.Scene(),camera=new T.PerspectiveCamera(30,1,.1,100);camera.position.set(3.8,2.7,6.6);
+const renderer=new T.WebGLRenderer({alpha:true,antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.25;host.appendChild(renderer.domElement);
+scene.add(new T.HemisphereLight(0xe9edff,0x29232a,2));const key=new T.DirectionalLight(0xffffff,3.4);key.position.set(4,6,5);scene.add(key);const rim=new T.DirectionalLight(0xc3c9df,2.8);rim.position.set(-5,2,-4);scene.add(rim);const fill=new T.PointLight(0xffffff,22,18);fill.position.set(-2,1,5);scene.add(fill);
+const model=new T.Group();scene.add(model);
+const metal=new T.MeshPhysicalMaterial({color:0x777b86,metalness:.86,roughness:.22,clearcoat:1,clearcoatRoughness:.16}),faceMat=new T.MeshPhysicalMaterial({color:0x777b86,metalness:.24,roughness:.3,clearcoat:.9}),silver=new T.MeshStandardMaterial({color:0xd9dce2,metalness:.5,roughness:.24}),dark=new T.MeshStandardMaterial({color:0x17191e,metalness:.6,roughness:.25});
+const add=(g,m,x=0,y=0,z=0,rx=0,ry=0,rz=0)=>{const o=new T.Mesh(g,m);o.position.set(x,y,z);o.rotation.set(rx,ry,rz);model.add(o);return o};
+add(new R(2.42,3.86,.39,10,.22),metal);add(new R(2.34,3.78,.035,8,.19),faceMat,0,0,.211);add(new R(2.34,3.78,.035,8,.19),faceMat,0,0,-.211,0,Math.PI,0);
+add(new T.TorusGeometry(.79,.055,18,128),silver,0,.45,.245);add(new T.TorusGeometry(.715,.012,12,128),silver,0,.45,.247);
+add(new T.CircleGeometry(.17,64),dark,0,.45,.249);const bolt=new T.Shape();bolt.moveTo(.06,.17);bolt.lineTo(-.11,-.015);bolt.lineTo(-.015,-.015);bolt.lineTo(-.07,-.17);bolt.lineTo(.12,.035);bolt.lineTo(.025,.035);bolt.closePath();add(new T.ShapeGeometry(bolt),silver,0,.45,.253);add(new T.TorusGeometry(.17,.006,8,48),silver,0,.45,.251);
+add(new R(.29,.83,.035,8,.14),silver,0,-1.03,.244);
+const backCanvas=document.createElement('canvas');backCanvas.width=512;backCanvas.height=256;const c=backCanvas.getContext('2d');c.fillStyle='#e3e5e9';c.textAlign='center';c.font='300 82px Arial';c.fillText('22.5W',256,124);c.font='300 24px Arial';c.letterSpacing='5px';c.fillText('FAST CHARGING',256,166);const tex=new T.CanvasTexture(backCanvas);tex.colorSpace=T.SRGBColorSpace;add(new T.PlaneGeometry(1.7,.85),new T.MeshBasicMaterial({map:tex,transparent:true}),0,-1.13,-.234,0,Math.PI,0);
+/* Side hardware: USB-C aperture, power key, and four subtle status windows. */
+add(new R(.30,.105,.035,6,.04),dark,1.218,-1.53,0,0,Math.PI/2,0);add(new R(.19,.035,.012,4,.015),silver,1.24,-1.53,0,0,Math.PI/2,0);
+add(new R(.055,.34,.11,6,.025),silver,1.215,.86,0);
+add(new R(.045,.44,.05,5,.02),dark,1.22,-.28,0);for(let i=0;i<4;i++)add(new T.SphereGeometry(.021,14,10),new T.MeshBasicMaterial({color:i<3?0xe1f6ed:0x363a40}),1.251,-.43+i*.1,.01);
+add(new T.TorusGeometry(1,.004,6,128),silver,0,0,.205);
+const palette={gun:[0x777b86,0x777b86,'GUN GRAY'],black:[0x202126,0x292a30,'BLACK'],purple:[0x9584a8,0x9584a8,'PURPLE']};root.querySelectorAll('[data-color]').forEach(b=>b.addEventListener('click',()=>{let p=palette[b.dataset.color];metal.color.setHex(p[0]);faceMat.color.setHex(p[1]);root.querySelectorAll('[data-color]').forEach(x=>x.classList.toggle('chosen',x===b));root.querySelector('[data-color-label]').textContent=p[2]}));
+let tx=-.12,ty=.45,drag=false,px=0,py=0;renderer.domElement.addEventListener('pointerdown',e=>{drag=true;px=e.clientX;py=e.clientY;renderer.domElement.setPointerCapture(e.pointerId)});renderer.domElement.addEventListener('pointermove',e=>{if(!drag)return;ty+=(e.clientX-px)*.009;tx=Math.max(-1.3,Math.min(1.3,tx+(e.clientY-py)*.008));px=e.clientX;py=e.clientY});['pointerup','pointercancel'].forEach(n=>renderer.domElement.addEventListener(n,()=>drag=false));renderer.domElement.addEventListener('wheel',e=>{e.preventDefault();camera.position.z=Math.max(4.5,Math.min(9,camera.position.z+e.deltaY*.004))},{passive:false});
+root.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>{const v={front:[0,0],back:[0,Math.PI],side:[0,Math.PI/2],iso:[-.12,.55]};[tx,ty]=v[b.dataset.view];root.querySelectorAll('[data-view]').forEach(x=>x.classList.toggle('on',x===b))}));
+const resize=()=>{let w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()};new ResizeObserver(resize).observe(host);resize();function loop(){requestAnimationFrame(loop);model.rotation.x+=(tx-model.rotation.x)*.075;model.rotation.y+=(ty-model.rotation.y)*.075;renderer.render(scene,camera)}loop();load.hidden=true;
+}catch(e){console.error('VOLTÉ 3D',e);load.textContent='3D-Ansicht konnte nicht geladen werden.'}})();
 </script>
-
 {% schema %}
-{
-  "name": "VOLTÉ 3D Produktansicht",
-  "settings": [
-    {"type":"text","id":"heading","label":"Überschrift","default":"Entdecke jedes Detail."},
-    {"type":"text","id":"subheading","label":"Unterzeile","default":"Drehe die Powerbank und entdecke Vorderseite, Rückseite und Seitenprofil."}
-  ],
-  "presets": [{"name":"VOLTÉ 3D Produktansicht"}]
-}
+{"name":"VOLTÉ Precision 3D","settings":[{"type":"text","id":"heading","label":"Überschrift","default":"Designed down to the detail."},{"type":"text","id":"subheading","label":"Unterzeile","default":"Erkunde das Gehäuse, den Magnetring und jedes Detail aus allen Perspektiven."}],"presets":[{"name":"VOLTÉ Precision 3D"}]}
 {% endschema %}
