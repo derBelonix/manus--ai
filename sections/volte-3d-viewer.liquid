@@ -42,15 +42,16 @@ const model=new T.Group();scene.add(model);
 const metal=new T.MeshPhysicalMaterial({color:0x777b86,metalness:.86,roughness:.22,clearcoat:1,clearcoatRoughness:.16}),faceMat=new T.MeshPhysicalMaterial({color:0x777b86,metalness:.24,roughness:.3,clearcoat:.9}),silver=new T.MeshStandardMaterial({color:0xd9dce2,metalness:.5,roughness:.24}),dark=new T.MeshStandardMaterial({color:0x17191e,metalness:.6,roughness:.25});
 const add=(g,m,x=0,y=0,z=0,rx=0,ry=0,rz=0)=>{const o=new T.Mesh(g,m);o.position.set(x,y,z);o.rotation.set(rx,ry,rz);model.add(o);return o};
 add(new R(2.42,3.86,.39,10,.22),metal);add(new R(2.34,3.78,.035,8,.19),faceMat,0,0,.211);add(new R(2.34,3.78,.035,8,.19),faceMat,0,0,-.211,0,Math.PI,0);
-add(new T.TorusGeometry(.79,.055,18,128),silver,0,.45,.245);add(new T.TorusGeometry(.715,.012,12,128),silver,0,.45,.247);
-add(new T.CircleGeometry(.17,64),dark,0,.45,.249);const bolt=new T.Shape();bolt.moveTo(.06,.17);bolt.lineTo(-.11,-.015);bolt.lineTo(-.015,-.015);bolt.lineTo(-.07,-.17);bolt.lineTo(.12,.035);bolt.lineTo(.025,.035);bolt.closePath();add(new T.ShapeGeometry(bolt),silver,0,.45,.253);add(new T.TorusGeometry(.17,.006,8,48),silver,0,.45,.251);
-add(new R(.29,.83,.035,8,.14),silver,0,-1.03,.244);
+add(new T.TorusGeometry(.79,.012,10,128),silver,0,.45,.232);add(new T.TorusGeometry(.715,.004,8,128),silver,0,.45,.233);
+add(new T.CircleGeometry(.17,64),dark,0,.45,.233);const bolt=new T.Shape();bolt.moveTo(.06,.17);bolt.lineTo(-.11,-.015);bolt.lineTo(-.015,-.015);bolt.lineTo(-.07,-.17);bolt.lineTo(.12,.035);bolt.lineTo(.025,.035);bolt.closePath();add(new T.ShapeGeometry(bolt),silver,0,.45,.234);add(new T.TorusGeometry(.17,.003,6,48),silver,0,.45,.234);
+add(new R(.29,.83,.008,8,.14),silver,0,-1.03,.232);
 const backCanvas=document.createElement('canvas');backCanvas.width=512;backCanvas.height=256;const c=backCanvas.getContext('2d');c.fillStyle='#e3e5e9';c.textAlign='center';c.font='300 82px Arial';c.fillText('22.5W',256,124);c.font='300 24px Arial';c.letterSpacing='5px';c.fillText('FAST CHARGING',256,166);const tex=new T.CanvasTexture(backCanvas);tex.colorSpace=T.SRGBColorSpace;add(new T.PlaneGeometry(1.7,.85),new T.MeshBasicMaterial({map:tex,transparent:true}),0,-1.13,-.234,0,Math.PI,0);
-/* Side hardware: USB-C aperture, power key, and four subtle status windows. */
-add(new R(.30,.105,.035,6,.04),dark,1.218,-1.53,0,0,Math.PI/2,0);add(new R(.19,.035,.012,4,.015),silver,1.24,-1.53,0,0,Math.PI/2,0);
-add(new R(.055,.34,.11,6,.025),silver,1.215,.86,0);
-add(new R(.045,.44,.05,5,.02),dark,1.22,-.28,0);for(let i=0;i<4;i++)add(new T.SphereGeometry(.021,14,10),new T.MeshBasicMaterial({color:i<3?0xe1f6ed:0x363a40}),1.251,-.43+i*.1,.01);
-add(new T.TorusGeometry(1,.004,6,128),silver,0,0,.205);
+/* Bottom details: USB-C port on the lower edge, power key on the lower side, and four battery LEDs on the front. */
+add(new R(.30,.105,.018,6,.04),dark,0,-1.925,0,Math.PI/2,0,0);add(new R(.19,.035,.009,4,.015),silver,0,-1.937,0,Math.PI/2,0,0);
+add(new R(.055,.25,.055,6,.025),silver,1.215,-1.35,0,0,Math.PI/2,0);
+add(new R(.055,.25,.018,6,.025),dark,0,-1.53,.232);
+for(let i=0;i<4;i++)add(new T.SphereGeometry(.025,14,10),new T.MeshBasicMaterial({color:i<3?0xe1f6ed:0x363a40}),-.105+i*.07,-1.53,.244);
+
 const palette={gun:[0x777b86,0x777b86,'GUN GRAY'],black:[0x202126,0x292a30,'BLACK'],purple:[0x9584a8,0x9584a8,'PURPLE']};root.querySelectorAll('[data-color]').forEach(b=>b.addEventListener('click',()=>{let p=palette[b.dataset.color];metal.color.setHex(p[0]);faceMat.color.setHex(p[1]);root.querySelectorAll('[data-color]').forEach(x=>x.classList.toggle('chosen',x===b));root.querySelector('[data-color-label]').textContent=p[2]}));
 let tx=-.12,ty=.45,drag=false,px=0,py=0;renderer.domElement.addEventListener('pointerdown',e=>{drag=true;px=e.clientX;py=e.clientY;renderer.domElement.setPointerCapture(e.pointerId)});renderer.domElement.addEventListener('pointermove',e=>{if(!drag)return;ty+=(e.clientX-px)*.009;tx=Math.max(-1.3,Math.min(1.3,tx+(e.clientY-py)*.008));px=e.clientX;py=e.clientY});['pointerup','pointercancel'].forEach(n=>renderer.domElement.addEventListener(n,()=>drag=false));renderer.domElement.addEventListener('wheel',e=>{e.preventDefault();camera.position.z=Math.max(4.5,Math.min(9,camera.position.z+e.deltaY*.004))},{passive:false});
 root.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>{const v={front:[0,0],back:[0,Math.PI],side:[0,Math.PI/2],iso:[-.12,.55]};[tx,ty]=v[b.dataset.view];root.querySelectorAll('[data-view]').forEach(x=>x.classList.toggle('on',x===b))}));
