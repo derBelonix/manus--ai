@@ -23,7 +23,18 @@
 </style>
 <script type="module">
 (async()=>{const root=document.getElementById('vp-{{ section.id }}');if(!root)return;const host=root.querySelector('[data-canvas]'),load=root.querySelector('[data-load]');try{
-const T=await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js');const R=T.BoxGeometry;
+const T=await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js');
+/* Self-contained rounded slab geometry. No secondary Three.js example-module import. */
+function R(w,h,d,segments=8,radius=.12){
+ const s=new T.Shape(),x=-w/2,y=-h/2,r=Math.min(radius,w/2-.001,h/2-.001),k=r;
+ s.moveTo(x+r,y);s.lineTo(x+w-r,y);s.quadraticCurveTo(x+w,y,x+w,y+r);
+ s.lineTo(x+w,y+h-r);s.quadraticCurveTo(x+w,y+h,x+w-r,y+h);
+ s.lineTo(x+r,y+h);s.quadraticCurveTo(x,y+h,x,y+h-r);
+ s.lineTo(x,y+r);s.quadraticCurveTo(x,y,x+r,y);
+ const bevel=Math.min(r*.42,d*.22);
+ const g=new T.ExtrudeGeometry(s,{depth:Math.max(.01,d-2*bevel),bevelEnabled:true,bevelSegments:Math.max(2,Math.min(6,segments)),steps:1,bevelSize:bevel,bevelThickness:bevel,curveSegments:10});
+ g.translate(0,0,-(d-2*bevel)/2);g.computeVertexNormals();return g;
+}
 const scene=new T.Scene(),camera=new T.PerspectiveCamera(30,1,.1,100);camera.position.set(3.8,2.7,6.6);
 const renderer=new T.WebGLRenderer({alpha:true,antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.25;host.appendChild(renderer.domElement);
 scene.add(new T.HemisphereLight(0xe9edff,0x29232a,2));const key=new T.DirectionalLight(0xffffff,3.4);key.position.set(4,6,5);scene.add(key);const rim=new T.DirectionalLight(0xc3c9df,2.8);rim.position.set(-5,2,-4);scene.add(rim);const fill=new T.PointLight(0xffffff,22,18);fill.position.set(-2,1,5);scene.add(fill);
@@ -44,7 +55,7 @@ const palette={gun:[0x777b86,0x777b86,'GUN GRAY'],black:[0x202126,0x292a30,'BLAC
 let tx=-.12,ty=.45,drag=false,px=0,py=0;renderer.domElement.addEventListener('pointerdown',e=>{drag=true;px=e.clientX;py=e.clientY;renderer.domElement.setPointerCapture(e.pointerId)});renderer.domElement.addEventListener('pointermove',e=>{if(!drag)return;ty+=(e.clientX-px)*.009;tx=Math.max(-1.3,Math.min(1.3,tx+(e.clientY-py)*.008));px=e.clientX;py=e.clientY});['pointerup','pointercancel'].forEach(n=>renderer.domElement.addEventListener(n,()=>drag=false));renderer.domElement.addEventListener('wheel',e=>{e.preventDefault();camera.position.z=Math.max(4.5,Math.min(9,camera.position.z+e.deltaY*.004))},{passive:false});
 root.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>{const v={front:[0,0],back:[0,Math.PI],side:[0,Math.PI/2],iso:[-.12,.55]};[tx,ty]=v[b.dataset.view];root.querySelectorAll('[data-view]').forEach(x=>x.classList.toggle('on',x===b))}));
 const resize=()=>{let w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()};new ResizeObserver(resize).observe(host);resize();function loop(){requestAnimationFrame(loop);model.rotation.x+=(tx-model.rotation.x)*.075;model.rotation.y+=(ty-model.rotation.y)*.075;renderer.render(scene,camera)}loop();load.hidden=true;
-}catch(e){console.error('VOLTÉ 3D',e);load.textContent='3D-Ansicht konnte nicht geladen werden.'}})();
+}catch(e){console.error('VOLTÉ 3D initialization failed:',e);load.textContent='3D-Ansicht konnte nicht geladen werden: '+(e?.message||'Ladefehler');}})();
 </script>
 {% schema %}
 {"name":"VOLTÉ Precision 3D","settings":[{"type":"text","id":"heading","label":"Überschrift","default":"Designed down to the detail."},{"type":"text","id":"subheading","label":"Unterzeile","default":"Erkunde das Gehäuse, den Magnetring und jedes Detail aus allen Perspektiven."}],"presets":[{"name":"VOLTÉ Precision 3D"}]}
